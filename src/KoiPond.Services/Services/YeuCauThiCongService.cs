@@ -69,14 +69,8 @@ namespace KoiPond.Services.Services
 
         private string GenerateUniqueFileName(YeuCauThiCong yeuCauThiCong, IFormFile uploadedFile)
         {
-            string tenKhachHang = yeuCauThiCong.TenKhachHang ?? "Unknown";
-            string sdt = yeuCauThiCong.Sdt ?? "NoPhone";
-            string ngayTao = yeuCauThiCong.NgayTao != null ? yeuCauThiCong.NgayTao.Value.ToString("yyyyMMdd_HHmmss") : "NoDate";
-
-            tenKhachHang = string.Concat(tenKhachHang.Split(Path.GetInvalidFileNameChars()));
-            sdt = string.Concat(sdt.Split(Path.GetInvalidFileNameChars()));
-
-            return $"{tenKhachHang}_{sdt}_{ngayTao}{Path.GetExtension(uploadedFile.FileName)}";
+            // Random name: the file is served from wwwroot, so it must not reveal customer name/phone
+            return $"{Guid.NewGuid():N}{Path.GetExtension(uploadedFile.FileName)}";
         }
 
         public async Task UpdateAsync(YeuCauThiCong yeuCauThiCong)

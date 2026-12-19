@@ -5,6 +5,10 @@
 
 ![.NET 8](https://img.shields.io/badge/.NET-8.0-512BD4) ![EF Core](https://img.shields.io/badge/EF%20Core-8-512BD4) ![SQL Server](https://img.shields.io/badge/SQL%20Server-CC2927) ![Status](https://img.shields.io/badge/status-course%20project-lightgrey)
 
+| Trang chủ | Yêu cầu thi công (Admin) | Phân quyền |
+|---|---|---|
+| ![Home](docs/home.png) | ![Requests](docs/requests.png) | ![Roles](docs/roles.png) |
+
 ## Tính năng
 
 - **Phân quyền** bằng ASP.NET Identity: Admin, Manager, nhân viên, khách hàng — đăng nhập, quên/đổi mật khẩu, quản lý role.
@@ -29,12 +33,22 @@ Yêu cầu: .NET 8 SDK, SQL Server (LocalDB / Express).
 
 ```bash
 # 1. Sửa chuỗi kết nối nếu cần: src/KoiPond.Web/appsettings.json → ConnectionStrings:MyConStr
-# 2. Tạo database
+# 2. Tạo database (migration InitialCreate)
 dotnet tool install --global dotnet-ef
 dotnet ef database update --project src/KoiPond.Repositories --startup-project src/KoiPond.Web
 # 3. Chạy
 dotnet run --project src/KoiPond.Web
 ```
+
+Tạo tài khoản đầu tiên: trang **Đăng nhập → Sign Up**, chọn/nhập role `Admin` (role sẽ được tạo tự động).
+
+## Thay đổi so với bản gốc của nhóm
+
+- Gom về cấu trúc `src/`, tạo lại `KoiPond.sln`.
+- **Gộp chuỗi migration** (vốn được tạo trên một database có sẵn nên không chạy lại được từ đầu) thành một migration `InitialCreate` sinh từ model hiện tại.
+- **Sửa lỗi lộ dữ liệu:** file khách tải lên trước đây được đặt tên `họ-tên_số-điện-thoại_ngày` và phục vụ công khai từ `wwwroot/file`. Nay đặt tên ngẫu nhiên (GUID).
+- Chuỗi kết nối mặc định dùng LocalDB; có thể ghi đè bằng biến môi trường `ConnectionStrings__MyConStr`.
+- Bỏ file build, file IDE và các tệp tải lên trong quá trình demo.
 
 ## Nhóm & vai trò
 

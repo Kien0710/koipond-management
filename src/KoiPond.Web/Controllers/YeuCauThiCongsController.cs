@@ -65,16 +65,8 @@ namespace KoiPond.Controllers
                     Directory.CreateDirectory(filePath);
                 }
 
-                // Generate a unique file name to avoid conflicts
-                string tenKhachHang = yeuCauThiCong.TenKhachHang ?? "Unknown";
-                string sdt = yeuCauThiCong.Sdt ?? "NoPhone";
-                string ngayTao = yeuCauThiCong.NgayTao != null ? yeuCauThiCong.NgayTao.Value.ToString("yyyyMMdd_HHmmss") : "NoDate";
-
-                // Replace invalid file name characters with underscores
-                tenKhachHang = string.Concat(tenKhachHang.Split(Path.GetInvalidFileNameChars()));
-                sdt = string.Concat(sdt.Split(Path.GetInvalidFileNameChars()));
-
-                var uniqueFileName = $"{tenKhachHang}_{sdt}_{ngayTao}{Path.GetExtension(uploadedFile.FileName)}";
+                // Random file name: never put customer name/phone in a public URL
+                var uniqueFileName = $"{Guid.NewGuid():N}{Path.GetExtension(uploadedFile.FileName)}";
 
                 var fullPath = Path.Combine(filePath, uniqueFileName);
 

@@ -135,6 +135,44 @@ namespace KoiPond.Repositories.Migrations
                     b.ToTable("DanhGiaPhanHoi", (string)null);
                 });
 
+            modelBuilder.Entity("KoiPond.Repositories.Models.DuAn", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("HinhAnh")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("KichThuoc")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("MoTa")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("SoLuongCa")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("TenDuAn")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ThietKe")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("UuDiem")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("VatLieu")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("DuAn", (string)null);
+                });
+
             modelBuilder.Entity("KoiPond.Repositories.Models.KhachHang", b =>
                 {
                     b.Property<int>("MaKhachHang")

@@ -9,11 +9,11 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 #nullable disable
 
-namespace KoiPond.Migrations
+namespace KoiPond.Repositories.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20241119120422_updatedb19.11")]
-    partial class updatedb1911
+    [Migration("20261219114828_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -162,6 +162,9 @@ namespace KoiPond.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("ThietKe")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("UuDiem")
                         .HasColumnType("nvarchar(max)");
 
@@ -170,7 +173,7 @@ namespace KoiPond.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("DuAns");
+                    b.ToTable("DuAn", (string)null);
                 });
 
             modelBuilder.Entity("KoiPond.Repositories.Models.KhachHang", b =>
