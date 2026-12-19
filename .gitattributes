@@ -2,3 +2,5 @@
 src/KoiPond.Web/wwwroot/lib/** linguist-vendored
 src/KoiPond.Web/wwwroot/scss/bootstrap/** linguist-vendored
 src/KoiPond.Web/wwwroot/js/main.js linguist-vendored
+# Razor views (.cshtml) are counted as HTML by GitHub; count the project by its C# code
+*.cshtml linguist-detectable=false
