@@ -244,8 +244,11 @@ namespace KoiPond.Controllers
         // POST: YeuCauThiCongs/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("MaYeuCau,LoaiThietKe,ChiTietYeuCau,TrangThaiYeuCau,PhanHoi,NgayTao,NgayCapNhat,DiaChi,Email,FileDinhKem,Sdt,SoLuong,TenKhachHang")] YeuCauThiCong yeuCauThiCong, IFormFile uploadedFile)
+        public async Task<IActionResult> Create([Bind("MaYeuCau,LoaiThietKe,ChiTietYeuCau,TrangThaiYeuCau,PhanHoi,NgayTao,NgayCapNhat,DiaChi,Email,FileDinhKem,Sdt,SoLuong,TenKhachHang")] YeuCauThiCong yeuCauThiCong, IFormFile? uploadedFile)
         {
+            var fileError = KoiPond.Infrastructure.UploadRules.Validate(uploadedFile, KoiPond.Infrastructure.UploadRules.DocumentExtensions, required: false);
+            if (fileError != null) ModelState.AddModelError("FileDinhKem", fileError);
+
             if (ModelState.IsValid)
             {
                 KhachHang newKh = new KhachHang

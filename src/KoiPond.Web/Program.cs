@@ -32,7 +32,11 @@ builder.Services.AddScoped<ISanPhamRepository, SanPhamRepository>();
 builder.Services.AddScoped<ISanPhamService, SanPhamService>();
 
 // Add services to the container.
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews(options =>
+{
+    // Mọi form POST đều phải có anti-forgery token (form tag helper tự thêm token)
+    options.Filters.Add(new Microsoft.AspNetCore.Mvc.AutoValidateAntiforgeryTokenAttribute());
+});
 
 // Configure Entity Framework and Identity with ApplicationDbContext
 builder.Services.AddDbContext<ApplicationDbContext>(options =>

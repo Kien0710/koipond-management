@@ -3,7 +3,7 @@
 > Hệ thống quản lý dịch vụ thiết kế & thi công hồ cá Koi — **ASP.NET Core 8 MVC**, kiến trúc 3 tầng.
 > Service management system for a koi-pond design & construction business.
 
-![.NET 8](https://img.shields.io/badge/.NET-8.0-512BD4) ![EF Core](https://img.shields.io/badge/EF%20Core-8-512BD4) ![SQL Server](https://img.shields.io/badge/SQL%20Server-CC2927) ![Status](https://img.shields.io/badge/status-course%20project-lightgrey)
+[![build](https://github.com/Kien0710/koipond-management/actions/workflows/build.yml/badge.svg)](https://github.com/Kien0710/koipond-management/actions/workflows/build.yml) ![.NET 8](https://img.shields.io/badge/.NET-8.0-512BD4) ![EF Core](https://img.shields.io/badge/EF%20Core-8-512BD4) ![SQL Server](https://img.shields.io/badge/SQL%20Server-CC2927) ![Status](https://img.shields.io/badge/status-course%20project-lightgrey)
 
 | Trang chủ | Yêu cầu thi công (Admin) | Phân quyền |
 |---|---|---|
@@ -47,6 +47,10 @@ Tạo tài khoản đầu tiên: trang **Đăng nhập → Sign Up**, chọn/nh�
 - Gom về cấu trúc `src/`, tạo lại `KoiPond.sln`.
 - **Gộp chuỗi migration** (vốn được tạo trên một database có sẵn nên không chạy lại được từ đầu) thành một migration `InitialCreate` sinh từ model hiện tại.
 - **Sửa lỗi lộ dữ liệu:** file khách tải lên trước đây được đặt tên `họ-tên_số-điện-thoại_ngày` và phục vụ công khai từ `wwwroot/file`. Nay đặt tên ngẫu nhiên (GUID).
+- **Chống CSRF toàn cục:** mọi request POST phải có anti-forgery token (`AutoValidateAntiforgeryTokenAttribute`); trước đây form đăng nhập, phân quyền và sửa người dùng không kiểm tra.
+- **Kiểm tra file tải lên:** chỉ nhận ảnh / tài liệu (≤ 10 MB), chặn `.html`, `.svg`, `.js`… vì file được phục vụ công khai từ `wwwroot` (`Infrastructure/UploadRules.cs`).
+- Chỉ Admin / Manager được tạo dự án mới.
+- CI: GitHub Actions build solution mỗi lần push.
 - Chuỗi kết nối mặc định dùng LocalDB; có thể ghi đè bằng biến môi trường `ConnectionStrings__MyConStr`.
 - Bỏ file build, file IDE và các tệp tải lên trong quá trình demo.
 

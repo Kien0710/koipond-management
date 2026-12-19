@@ -1,6 +1,7 @@
 ﻿using KoiPond.Repositories.Models;
 using KoiPond.Services;
 using KoiPond.Services.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace KoiPond.Controllers
@@ -38,6 +39,7 @@ namespace KoiPond.Controllers
         }
 
         // GET: SanPhams/Create
+        [Authorize(Roles = "Admin, Manager")]
         public IActionResult Create()
         {
             return View();
@@ -45,9 +47,13 @@ namespace KoiPond.Controllers
 
         // POST: DuAns/Create
         [HttpPost]
+        [Authorize(Roles = "Admin, Manager")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,TenDuAn,MoTa,UuDiem,KichThuoc,VatLieu,SoLuongCa,ThietKe,HinhAnh")] DuAn duAn, IFormFile uploadedFile)
+        public async Task<IActionResult> Create([Bind("Id,TenDuAn,MoTa,UuDiem,KichThuoc,VatLieu,SoLuongCa,ThietKe,HinhAnh")] DuAn duAn, IFormFile? uploadedFile)
         {
+            var fileError = KoiPond.Infrastructure.UploadRules.Validate(uploadedFile, KoiPond.Infrastructure.UploadRules.ImageExtensions, required: false);
+            if (fileError != null) ModelState.AddModelError("HinhAnh", fileError);
+
             if (ModelState.IsValid)
             {
                 await _duAnService.AddDuAnAsync(duAn, uploadedFile);
