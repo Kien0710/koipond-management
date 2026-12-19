@@ -1,0 +1,4 @@
+# Third-party front-end libraries: exclude from GitHub language stats
+src/KoiPond.Web/wwwroot/lib/** linguist-vendored
+src/KoiPond.Web/wwwroot/scss/bootstrap/** linguist-vendored
+src/KoiPond.Web/wwwroot/js/main.js linguist-vendored
