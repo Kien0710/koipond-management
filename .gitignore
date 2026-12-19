@@ -1,0 +1,12 @@
+# Build output / IDE
+bin/
+obj/
+.vs/
+.idea/
+*.user
+*.suo
+# Files uploaded by customers at runtime (contain personal data)
+src/KoiPond.Web/wwwroot/file/*
+!src/KoiPond.Web/wwwroot/file/.gitkeep
+# Local secrets
+appsettings.*.local.json
